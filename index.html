@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>糖尿病飲食健康指南</title>
+<style>
+:root{
+--bg:#f5fbff;
+--surface:#ffffff;
+--surface-2:#eef8f1;
+--primary:#4f86c6;
+--primary-dark:#2f5f95;
+--secondary:#6cbf84;
+--accent:#f7b267;
+--text:#203040;
+--muted:#5f7285;
+--border:#dbe7ef;
+--shadow:0 10px 30px rgba(32,48,64,.08);
+--radius:22px;
+--radius-sm:16px;
+--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+color:var(--text);
+background:
+radial-gradient(circle at top left, rgba(108,191,132,.12), transparent 30%),
+radial-gradient(circle at top right, rgba(79,134,198,.12), transparent 24%),
+linear-gradient(180deg, #f8fcff 0%, #f6fbf7 100%);
+line-height:1.75;
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(var(--max), calc(100% - 32px)); margin:0 auto}
+.skip{position:absolute; left:-999px; top:auto}
+.skip:focus{left:16px; top:16px; z-index:1000; background:#fff; padding:10px 14px; border-radius:12px; box-shadow:var(--shadow)}
+
+header{
+position:sticky; top:0; z-index:999;
+backdrop-filter: blur(10px);
+background:rgba(245,251,255,.82);
+border-bottom:1px solid rgba(219,231,239,.8);
+}
+.nav{
+display:flex; align-items:center; justify-content:space-between; gap:16px;
+padding:14px 0;
+}
+.brand{display:flex; align-items:center; gap:12px; font-weight:800; color:var(--primary-dark)}
+.logo{
+width:42px; height:42px; border-radius:14px;
+background:linear-gradient(135deg, var(--primary), var(--secondary));
+box-shadow:0 8px 18px rgba(79,134,198,.22);
+position:relative; flex:none;
+}
+.logo:before,.logo:after{content:""; position:absolute; border-radius:999px; background:#fff; opacity:.95}
+.logo:before{width:18px;height:18px; left:11px; top:8px}
+.logo:after{width:10px;height:26px; left:16px; top:6px; transform:rotate(28deg)}
+nav ul{list-style:none; display:flex; gap:6px; padding:0; margin:0; flex-wrap:wrap; justify-content:flex-end}
+nav a{display:block; padding:10px 14px; border-radius:999px; color:var(--muted); font-size:.96rem}
+nav a:hover{background:#e8f3ff; color:var(--primary-dark)}
+
+.hero{padding:42px 0 18px}
+.hero-grid{
+display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:center;
+min-height:calc(100vh - 92px);
+}
+.eyebrow{display:inline-flex; gap:8px; align-items:center; padding:8px 14px; border-radius:999px; background:#eaf6ff; color:var(--primary-dark); font-weight:700; font-size:.92rem}
+h1,h2,h3{line-height:1.25; margin:0}
+h1{font-size:clamp(2.3rem, 4.4vw, 4.6rem); margin:18px 0 14px}
+.lead{font-size:1.08rem; color:var(--muted); max-width:58ch; margin:0 0 22px}
+.actions{display:flex; gap:12px; flex-wrap:wrap}
+.btn{
+display:inline-flex; align-items:center; justify-content:center; gap:10px;
+padding:14px 20px; border-radius:16px; font-weight:700; transition:.2s ease;
+border:1px solid transparent;
+}
+.btn.primary{background:linear-gradient(135deg, var(--primary), var(--secondary)); color:#fff; box-shadow:0 12px 24px rgba(79,134,198,.18)}
+.btn.primary:hover{transform:translateY(-2px); filter:saturate(1.05)}
+.btn.ghost{background:#fff; border-color:var(--border); color:var(--primary-dark)}
+.btn.ghost:hover{border-color:#bfd5ea; box-shadow:var(--shadow)}
+
+.hero-card{
+background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.8));
+border:1px solid rgba(219,231,239,.9);
+border-radius:28px;
+box-shadow:var(--shadow);
+padding:22px;
+overflow:hidden;
+position:relative;
+min-height:460px;
+}
+.hero-art{position:absolute; inset:auto 18px 18px auto; width:210px; height:210px; border-radius:50%; background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.95) 0 18%, transparent 19%), radial-gradient(circle at 50% 50%, rgba(108,191,132,.16), rgba(79,134,198,.12)); filter:blur(.2px)}
+.bowl{
+position:absolute; left:50%; top:50%; transform:translate(-50%,-30%);
+width:min(72%, 340px); aspect-ratio:1/1; border-radius:50%;
+background:radial-gradient(circle at 50% 45%, #fff 0 34%, #dceef8 35% 47%, #c1d9ea 48% 56%, transparent 57%);
+box-shadow:inset 0 -12px 18px rgba(79,134,198,.06);
+}
+.bowl:before{
+content:""; position:absolute; left:50%; top:13%; transform:translateX(-50%);
+width:66%; height:36%; border-radius:50%; background:linear-gradient(180deg, #e8f8eb, #bfe5c7);
+box-shadow:0 0 0 10px rgba(255,255,255,.5) inset;
+}
+.plate{
+position:absolute; left:50%; top:54%; transform:translateX(-50%);
+width:84%; aspect-ratio:1/1; border-radius:50%;
+background:conic-gradient(from 20deg, #77c48f 0 52%, #f7b267 52% 77%, #d7e8f4 77% 100%);
+box-shadow:0 16px 28px rgba(32,48,64,.08);
+border:10px solid rgba(255,255,255,.92);
+}
+.plate:before{
+content:"211"; position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+width:86px; height:86px; border-radius:50%; background:#fff; display:grid; place-items:center; font-weight:900; color:var(--primary-dark); box-shadow:0 4px 16px rgba(32,48,64,.08)
+}
+.hero-badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+.badge{padding:9px 12px; border-radius:999px; background:#fff; border:1px solid var(--border); color:var(--muted); font-size:.92rem}
+
+section{padding:24px 0}
+.section-head{margin-bottom:18px}
+.section-head h2{font-size:clamp(1.6rem, 2.4vw, 2.45rem); margin-bottom:8px}
+.section-head p{margin:0; color:var(--muted); max-width:70ch}
+
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.grid-3{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
+.card{
+background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px
+}
+.card.soft{background:linear-gradient(180deg, #fff, #f8fcff)}
+.card.green{background:linear-gradient(180deg, #f3fbf5, #ffffff)}
+.card.orange{background:linear-gradient(180deg, #fffaf2, #ffffff)}
+.card h3{font-size:1.25rem; margin-bottom:10px}
+.muted{color:var(--muted)}
+.chip-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+.chip{padding:8px 12px; border-radius:999px; background:#f6fbff; border:1px solid var(--border); font-size:.92rem}
+.chip.good{background:#ecf9f0; border-color:#d6eedc}
+.chip.bad{background:#fff3ea; border-color:#f1dcc6}
+
+.panel-title{display:flex; align-items:center; gap:10px; margin-bottom:12px}
+.icon{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:#eef6ff; color:var(--primary-dark); font-size:1.1rem; flex:none}
+ul.clean{list-style:none; padding:0; margin:0; display:grid; gap:10px}
+ul.clean li{padding-left:28px; position:relative}
+ul.clean li:before{content:"✓"; position:absolute; left:0; top:0; color:var(--secondary); font-weight:900}
+ul.clean.bad li:before{content:"- "; color:#ef8e5a; font-size:1.3rem; line-height:1}
+
+.plate-wrap{display:grid; place-items:center; min-height:420px; position:relative}
+.plate-demo{
+width:min(100%, 430px); aspect-ratio:1/1; border-radius:50%; background:
+radial-gradient(circle at center, #ffffff 0 26%, #eaf3f9 27% 29%, #cfe3f0 30% 33%, transparent 34%),
+conic-gradient(from 0deg, #77c48f 0 50%, #f5c06d 50% 75%, #d7e8f4 75% 100%);
+position:relative; border:14px solid rgba(255,255,255,.9); box-shadow:0 20px 36px rgba(32,48,64,.10)
+}
+.plate-demo:before{content:"半碟蔬菜"; position:absolute; left:50%; top:23%; transform:translateX(-50%); font-weight:800; color:#225c3a}
+.plate-demo:after{content:"糙米飯"; position:absolute; left:69%; top:57%; transform:translateX(-50%); font-weight:800; color:#7b4d0a}
+.plate-label{
+position:absolute; background:#fff; border:1px solid var(--border); border-radius:14px; padding:10px 12px; font-weight:700; box-shadow:var(--shadow)
+}
+.l1{left:6%; top:26%}
+.l2{right:4%; top:28%}
+.l3{right:6%; bottom:16%}
+.l4{left:16%; bottom:10%}
+
+.timeline{display:grid; gap:14px}
+.step{
+display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start;
+background:#fff; border:1px solid var(--border); border-radius:20px; padding:16px 18px; box-shadow:var(--shadow)
+}
+.num{width:42px; height:42px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(135deg, var(--primary), var(--secondary)); color:#fff; font-weight:800}
+
+.faq{display:grid; gap:12px}
+details{
+background:#fff; border:1px solid var(--border); border-radius:18px; padding:16px 18px; box-shadow:var(--shadow)
+}
+summary{cursor:pointer; font-weight:800; color:var(--primary-dark)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋"; float:right; color:var(--secondary)}
+details[open] summary:after{content:"－"}
+details p{margin:12px 0 0; color:var(--muted)}
+
+footer{padding:30px 0 42px}
+.foot{
+background:linear-gradient(135deg, rgba(79,134,198,.09), rgba(108,191,132,.12));
+border:1px solid rgba(219,231,239,.9);
+border-radius:28px; padding:22px; color:var(--muted)
+}
+
+@media (max-width: 980px){
+.hero-grid,.grid-2,.grid-3{grid-template-columns:1fr}
+nav ul{display:none}
+.hero{padding-top:24px}
+.hero-grid{min-height:auto}
+.hero-card{min-height:360px}
+.plate-wrap{min-height:340px}
+}
+@media (max-width: 640px){
+.container{width:min(var(--max), calc(100% - 22px))}
+.nav{padding:12px 0}
+.brand{font-size:.98rem}
+.logo{width:38px;height:38px}
+.card{padding:18px}
+.btn{width:100%}
+.actions{display:grid}
+.hero-card{padding:16px}
+.plate-label{font-size:.88rem; padding:8px 10px}
+h1{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header>
+<div class="container nav">
+<div class="brand"><div class="logo" aria-hidden="true"></div><span>糖尿病飲食健康指南</span></div>
+<nav aria-label="主要導覽">
+<ul>
+<li><a href="#home">首頁</a></li>
+<li><a href="#food">健康食物</a></li>
+<li><a href="#balance">均衡飲食</a></li>
+<li><a href="#cook">烹調方法</a></li>
+<li><a href="#plate">餐盤示範</a></li>
+<li><a href="#faq">常見問題</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<span class="eyebrow">🍀 香港健康教育資訊</span>
+<h1>控制血糖，從飲食開始</h1>
+<p class="lead">了解哪些食物應該多吃、少吃，以及如何用健康烹調方法幫助控制糖尿病，慢慢建立更穩定、更易持續的飲食習慣。</p>
+<div class="actions">
+<a class="btn primary" href="#food">立即開始</a>
+<a class="btn ghost" href="#plate">睇餐盤示範</a>
+</div>
+<div class="hero-badges">
+<span class="badge">低糖飲食</span>
+<span class="badge">均衡配搭</span>
+<span class="badge">清淡烹調</span>
+</div>
+</div>
+<div class="hero-card" aria-label="健康主題插圖">
+<div class="hero-art" aria-hidden="true"></div>
+<div class="bowl" aria-hidden="true"></div>
+<div class="plate" aria-hidden="true"></div>
+</div>
+</div>
+</section>
+
+<section id="food">
+<div class="container">
+<div class="section-head">
+<h2>什麼是健康食物？</h2>
+<p>健康食物通常是指對身體有益、營養密度高，而且脂肪、糖、鈉和膽固醇較低的食物。日常可優先選擇蔬菜、水果、全穀類、豆類、瘦肉、魚和低脂乳製品。</p>
+</div>
+<div class="grid-2">
+<div class="card green">
+<div class="panel-title"><div class="icon">✓</div><h3>建議多吃</h3></div>
+<ul class="clean">
+<li>非澱粉類蔬菜：菜心、菠菜、白菜、花椰菜、青椒、冬瓜。</li>
+<li>全穀類主食：糙米、紅米、燕麥、全麥麵包、蕎麥。</li>
+<li>豆類和豆製品：黃豆、豆腐、無糖豆漿、各類乾豆。</li>
+<li>優質蛋白：魚、去皮雞肉、蛋、低脂奶製品。</li>
+<li>原個水果，少量吃：蘋果、梨、橙、奇異果、莓果，比起果汁更好。</li>
+</ul>
+<div class="chip-list">
+<span class="chip good">菜心</span><span class="chip good">糙米</span><span class="chip good">豆腐</span><span class="chip good">魚</span><span class="chip good">原個水果</span>
+</div>
+</div>
+<div class="card orange">
+<div class="panel-title"><div class="icon">!</div><h3>建議少吃</h3></div>
+<ul class="clean bad">
+<li>白飯、白麵包、粥、粉麵、糯米、甜點、餅乾、汽水、果汁。</li>
+<li>油炸食物、肥肉、椰漿、全脂奶、加工及醃製食品。</li>
+<li>高碳水根莖類要控制份量，例如番薯、薯仔、南瓜、芋頭、粟米。</li>
+</ul>
+<div class="chip-list">
+<span class="chip bad">汽水</span><span class="chip bad">油炸食物</span><span class="chip bad">果汁</span><span class="chip bad">甜點</span><span class="chip bad">加工食品</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="balance">
+<div class="container">
+<div class="section-head">
+<h2>什麼是均衡飲食？</h2>
+<p>均衡飲食是指每天從不同食物類別攝取適量而合適比例的營養素。身體需要碳水化合物、蛋白質、脂肪、維他命、礦物質、水和纖維。</p>
+</div>
+<div class="grid-2">
+<div class="card soft">
+<h3>每日原則</h3>
+<ul class="clean">
+<li>多選全穀類，較容易控制血糖波動。</li>
+<li>確保有足夠蔬果，增加纖維和飽肚感。</li>
+<li>配搭適量瘦肉或豆類，幫助維持肌肉和修復身體。</li>
+<li>避免偏食和暴飲暴食，餐與餐之間保持穩定節奏。</li>
+</ul>
+</div>
+<div class="card">
+<h3>餐盤概念</h3>
+<p class="muted">可以想像成一個簡單餐盤：一半蔬菜、四分一蛋白質、四分一全穀類主食。這種配搭方便實行，也有助控制每餐碳水化合物份量。</p>
+<div class="chip-list">
+<span class="chip good">蔬菜</span>
+<span class="chip good">蛋白質</span>
+<span class="chip good">全穀類</span>
+<span class="chip">水分</span>
+<span class="chip">纖維</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="cook">
+<div class="container">
+<div class="section-head">
+<h2>建議的健康烹調方法是什麼？</h2>
+<p>烹調方式會直接影響脂肪、鈉和整體熱量攝取。選擇較清淡的方法，會更有利血糖與心血管健康。</p>
+</div>
+<div class="grid-2">
+<div class="card green">
+<h3>建議做法</h3>
+<ul class="clean">
+<li>使用蒸、燜、燉、焯、少油快炒、焗。</li>
+<li>盡量減少煎炸和過多油脂。</li>
+<li>調味宜清淡，少用高鹽、高糖醬料。</li>
+<li>多用薑、葱、蒜、胡椒和香草等天然調味料。</li>
+</ul>
+</div>
+<div class="card soft">
+<h3>小提示</h3>
+<p class="muted">烹調肉類前先去皮、去肥膏，少用生粉打芡，可減少油脂與額外碳水。外出食飯時，亦可先要求醬汁另上，方便自行控制份量。</p>
+<div class="chip-list">
+<span class="chip good">蒸</span>
+<span class="chip good">焯</span>
+<span class="chip good">少油快炒</span>
+<span class="chip">少鹽</span>
+<span class="chip">少糖</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="method">
+<div class="container">
+<div class="section-head">
+<h2>點樣食得更穩定血糖？</h2>
+<p>進食方法同食物選擇一樣重要。建立有規律的用餐節奏，有助減少血糖大起大落。</p>
+</div>
+<div class="timeline">
+<div class="step"><div class="num">1</div><div><h3>每餐定時定量</h3><p class="muted">盡量固定早餐、午餐、晚餐時間，避免太肚餓之後一次過食太多。</p></div></div>
+<div class="step"><div class="num">2</div><div><h3>控制碳水化合物份量</h3><p class="muted">主食不必完全戒掉，但要留意白飯、粉麵、粥同甜品的份量。</p></div></div>
+<div class="step"><div class="num">3</div><div><h3>先菜後飯</h3><p class="muted">可先吃蔬菜和蛋白質，再吃澱粉類，令飽肚感較穩定。</p></div></div>
+<div class="step"><div class="num">4</div><div><h3>少食多餐</h3><p class="muted">如有需要，可加健康小食，例如無糖乳酪、少量堅果或一份原個水果。</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="plate">
+<div class="container">
+<div class="section-head">
+<h2>一餐例子</h2>
+<p>以下是較容易實行的 211 餐盤概念，方便你快速掌握每餐比例。</p>
+</div>
+<div class="grid-2">
+<div class="plate-wrap card">
+<div class="plate-demo" aria-label="餐盤示範圖"></div>
+<div class="plate-label l1">半碟炒／灼菜</div>
+<div class="plate-label l2">四分一碟魚或雞胸</div>
+<div class="plate-label l3">四分一碟糙米飯</div>
+<div class="plate-label l4">飯後少量原個水果</div>
+</div>
+<div class="card soft">
+<h3>餐盤重點</h3>
+<ul class="clean">
+<li>半碟蔬菜：增加纖維，幫助飽肚。</li>
+<li>四分一碟魚或雞胸：補充蛋白質，避免餐後太快肚餓。</li>
+<li>四分一碟糙米飯：比白飯更有纖維，較適合日常控制份量。</li>
+<li>飯後吃少量原個水果，不飲果汁。</li>
+</ul>
+<p class="muted" style="margin-top:14px">如外出食飯，可優先選擇蒸魚、灼菜、燒／焗雞胸、清湯麵配多菜少麵等較清淡配搭。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="container">
+<div class="section-head">
+<h2>常見問題</h2>
+<p>以下是糖尿病飲食中最常見的幾個疑問，先掌握原則，再按個人情況調整。</p>
+</div>
+<div class="faq">
+<details>
+<summary>糖尿病是否完全不能吃水果？</summary>
+<p>不是。一般可以吃，但重點是份量要適中，最好選原個水果，避免果汁。不同水果含糖量不同，建議分散到餐後或小食時間，並觀察血糖反應。</p>
+</details>
+<details>
+<summary>白飯可以完全戒掉嗎？</summary>
+<p>未必需要完全戒掉。更實際的方法是控制份量，並改用糙米、紅米或混合全穀類，讓血糖上升得較平穩。</p>
+</details>
+<details>
+<summary>外出食飯應該點選擇？</summary>
+<p>可揀蒸、燉、灼、焗的菜式，少揀炸物和濃汁菜。飯麵份量可以減半，多叫菜，醬汁另上會更易控制。</p>
+</details>
+<details>
+<summary>健康食物是否等於低卡路里？</summary>
+<p>不一定。健康食物重點是營養質素高、較少添加糖和不健康脂肪，但仍要留意份量，例如果仁、牛油果、全穀類都屬健康食物，卻不宜過量。</p>
+</details>
+<details>
+<summary>糖尿病患者是否要完全避免澱粉？</summary>
+<p>不是。澱粉是身體主要能量來源之一，重點在於選擇種類和控制份量，例如多選全穀類、少選精製澱粉，並與蔬菜和蛋白質配搭。</p>
+</details>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="foot">
+<p style="margin:0 0 10px">以上資訊只供一般健康教育用途，實際飲食應按個人情況和醫護人員建議調整。</p>
+<p style="margin:0">© 2026 糖尿病飲食健康指南</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
